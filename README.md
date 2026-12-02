@@ -2,6 +2,12 @@
 
 This project predicts two simulated building loads, heating and cooling, from the UCI Energy Efficiency dataset. The KAN variant represents each connection with 11 weighted Gaussian radial basis functions. The centers range from −2.5 to 2.5 in steps of 0.5. The Gaussian scale is 0.5.
 
+## Current presentation files
+
+Open `Presentation_English.pptx` for the current slide deck and speaker notes. The separate scripts are `Presenter_A_Script.docx`, `Presenter_B_Script.docx`, and `Presenter_C_Script.docx`. Keep `gaussian-edge-animation.html` beside the deck to open the interactive demo from PowerPoint. `KAN_Hidden_Node_Formula.docx` contains the KAN formulas.
+
+`Energy_KAN_MLP.ipynb` runs both main model experiments using `ENB2012_data.xlsx`. Keep them in the same folder and select **Restart Kernel and Run All** in Jupyter.
+
 ## Project files
 
 | File | Contents |
@@ -21,7 +27,7 @@ This project predicts two simulated building loads, heating and cooling, from th
 
 Random rows use 538 training, 115 validation, and 115 test records. The held-out shape split uses 8 training shapes (512 records), 2 validation shapes (128), and 2 test shapes (128). Both models use the same assignments.
 
-The earlier combined notebook (`Energy_KAN_MLP.ipynb`), `Report.tex`, and the LaTeX tables under `results/` reflect an earlier experiment. The standalone notebooks and current CSV results document the current experiment.
+`Report.tex` and the LaTeX tables under `results/` reflect an earlier experiment.
 
 ## Reproduce the experiments
 
