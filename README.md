@@ -25,9 +25,9 @@ Open `Presentation_English.pptx` for the current slide deck and speaker notes. T
 
 ## Experimental splits
 
-Random rows use 538 training, 115 validation, and 115 test records. The held-out shape split uses 8 training shapes (512 records), 2 validation shapes (128), and 2 test shapes (128). Both models use the same assignments.
+Random rows use 538 training, 115 validation, and 115 test records. The held-out shape split uses 8 training shapes (512 records), 2 validation shapes (128), and 2 test shapes (128). Both models use the same assignments. The split, tuning and final training all use seed 8610. Each selected model configuration is evaluated once. The grouped test shapes are 1 and 9, and the validation shapes are 4 and 5.
 
-`Report.tex` and the LaTeX tables under `results/` reflect an earlier experiment.
+The standalone notebooks, old slide decks, `Report.tex`, and the LaTeX tables under `results/` are retained from earlier revisions. The combined notebook, current English presentation and CSV outputs document the fixed-seed experiment.
 
 ## Reproduce the experiments
 
@@ -38,11 +38,11 @@ python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Open `Energy_KAN.ipynb` and `Energy_MLP.ipynb` and select **Restart Kernel and Run All Cells**. Then run `python compare_results.py` to regenerate the comparison files in `results/`. Training times vary by machine and background activity.
+Open `Energy_KAN_MLP.ipynb` and select **Restart Kernel and Run All Cells**. Then run `python compare_results.py` to regenerate the comparison files in `results/`. Training times vary by machine and background activity.
 
 ## Presentation plan
 
-December 8, 2026, at 8:30 a.m. Presenter A covers slides 1–5 in 7 minutes, Presenter B covers slides 6–13 in 8 minutes, and Presenter C covers slides 14–18 in 8 minutes. The remaining 7 minutes are for questions.
+December 8, 2026, at 8:30 a.m. Presenter A covers slides 01–07 (including 03a), Presenter B covers slides 08–13, and Presenter C covers slides 14–21. The Q&A is planned for 5 minutes.
 
 ## Sources
 

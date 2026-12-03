@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 OUT = Path(__file__).resolve().parent / "results"
 MODELS = ("kan", "mlp")
 SPLITS = ("row", "shape")
+SEED = 8610
 LABELS = {"kan": "RBF-KAN", "mlp": "MLP"}
 MAX_EPOCHS = 250
 
@@ -35,7 +36,8 @@ def combine_results():
     pred = read_combined("predictions.csv", ["protocol", "model", "seed"])
     curves = read_combined("learning_curves.csv", ["protocol", "model", "seed", "epoch"])
     summary = read_combined("summary.csv", ["protocol", "model"])
-    assert len(runs) == 12 and len(tuning) == 24 and len(summary) == 4
+    assert runs["seed"].eq(SEED).all() and pred["seed"].eq(SEED).all()
+    assert len(runs) == 4 and len(tuning) == 24 and len(summary) == 4
     expected_board = kan_split.set_index("row_id")
     for (protocol, model, seed), group in pred.groupby(["protocol", "model", "seed"]):
         actual_rows = group["row_id"].sort_values().tolist()
@@ -64,9 +66,9 @@ INK = "#15283A"
 def scatter_plot(protocol, pred):
     image = Image.new("RGB", (1020, 500), "white")
     draw = ImageDraw.Draw(image)
-    draw.text((25, 16), f"{protocol.title()} split  |  observed and predicted loads  |  seed 101",
+    draw.text((25, 16), f"{protocol.title()} split  |  observed and predicted loads  |  seed 8610",
               fill=INK, font=font(24))
-    data = pred.query("protocol == @protocol and seed == 101")
+    data = pred.query("protocol == @protocol and seed == @SEED")
     for j, target in enumerate(("heating", "cooling")):
         x0, y0, x1, y1 = 76+j*500, 91, 462+j*500, 405
         obs, estimates = f"{target}_actual", f"{target}_pred"
@@ -99,10 +101,10 @@ def scatter_plot(protocol, pred):
 def validation_plot(curves):
     image = Image.new("RGB", (1020, 465), "white")
     draw = ImageDraw.Draw(image)
-    draw.text((25, 16), "Validation objective by epoch  |  seed 101", font=font(24), fill=INK)
+    draw.text((25, 16), "Validation objective by epoch  |  seed 8610", font=font(24), fill=INK)
     for j, protocol in enumerate(SPLITS):
         x0,y0,x1,y1 = 78+j*500, 95, 465+j*500, 374
-        data = curves.query("protocol == @protocol and seed == 101")
+        data = curves.query("protocol == @protocol and seed == @SEED")
         lo, hi = -4.0, 0.5
         def xy(epoch, loss):
             return x0+(epoch-1)/(MAX_EPOCHS-1)*(x1-x0), y1-(np.log10(loss)-lo)/(hi-lo)*(y1-y0)
