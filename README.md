@@ -6,7 +6,7 @@ This project predicts two simulated building loads, heating and cooling, from th
 
 Open `Presentation_English.pptx` for the current slide deck and speaker notes. The separate scripts are `Presenter_A_Script.docx`, `Presenter_B_Script.docx`, and `Presenter_C_Script.docx`. Keep `gaussian-edge-animation.html` beside the deck to open the interactive demo from PowerPoint. `KAN_Hidden_Node_Formula.docx` contains the KAN formulas.
 
-`Energy_KAN_MLP.ipynb` runs both main model experiments using `ENB2012_data.xlsx`. Keep them in the same folder and select **Restart Kernel and Run All** in Jupyter.
+`Energy_KAN_MLP.ipynb` runs both main model experiments and the supplementary L2 comparison using `ENB2012_data.xlsx`. Keep them in the same folder and select **Restart Kernel and Run All** in Jupyter.
 
 ## Project files
 
@@ -42,7 +42,15 @@ Open `Energy_KAN_MLP.ipynb` and select **Restart Kernel and Run All Cells**. The
 
 ## Presentation plan
 
-December 8, 2026, at 8:30 a.m. Presenter A covers slides 01–07 (including 03a), Presenter B covers slides 08–13, and Presenter C covers slides 14–21. The Q&A is planned for 5 minutes.
+December 8, 2026, at 8:30 a.m. The slide numbers below follow the PowerPoint thumbnail pane, including hidden detail pages.
+
+| Presenter | Slides | Topics | Speaking and demo time |
+|---|---|---|---:|
+| A | 01–08 | Opening, introduction, dataset and input preparation | 7:10 |
+| B | 09–11 and 23–27 | Gaussian KAN and interactive demo, then efficiency, discussion, conclusion and Q&A | 6:10 |
+| C | 12–22 | MLP architecture, training and evaluation, main results and the L2 comparison | 8:55 |
+
+The handoff order is A → B → C → B. The talk is planned for about 23 minutes including handoffs. Presenter B moderates the five-minute group Q&A.
 
 ## Sources
 
