@@ -185,7 +185,7 @@
     button.style.setProperty('--chip', palette[k]);
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-label', `Gaussian term, center ${fmt(center)}, coefficient ${fmt(data.weights[k], 3)}`);
+    button.setAttribute('aria-label', `Gaussian term, center ${fmt(center)}, weight ${fmt(data.weights[k], 3)}`);
     const name = document.createElement('span');
     name.className = 'term-title';
     name.textContent = `Center ${fmt(center)}`;
@@ -197,7 +197,7 @@
     mini.setAttribute('aria-hidden', 'true');
     const coeff = document.createElement('span');
     coeff.className = 'term-weight';
-    coeff.textContent = `c = ${fmt(data.weights[k], 3)}`;
+    coeff.textContent = `w = ${fmt(data.weights[k], 3)}`;
     button.append(name, toggle, mini, coeff);
     grid.append(button);
     button.addEventListener('click', () => {
